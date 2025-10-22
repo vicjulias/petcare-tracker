@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Document</title>
+</head>
+<body>
+  
+
+<main class="pets-page">
+<h1>🐾 Your Pets 🐾</h1>
+
+<div class="add-pet-btn">
+   <a href="/pets/new">➕ Add New Pet</a>
+</div>
+
+<ul class="pet-list">
+    <% pets.forEach(pet => { %>
+    <li>
+  <%= pet.petType === 'cat' ? '🐱' : '🐶' %> <a href="/pets/<%= pet._id %>"><%= pet.name %></a>
+<span class="breed">(<%= pet.breed %>)</span>
+
+        
+<% if (pet.user && currentUser && pet.user.toString() === currentUser.toString()) { %>
+    <a href="/pets/<%= pet._id %>/edit">Edit</a>
+    <form action="/pets/<%= pet._id %>?_method=DELETE" method="POST" style="display:inline">
+    <button type="submit">Delete</button>
+    </form>
+  <% } %>
+    </li>
+  <% }) %>
+</ul>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Document</title>
+</head>
+<body>
+  
+
+
+<h1><%= pet.petType === 'cat' ? '🐱' : '🐶' %> <%= pet.name %> (<%= pet.breed %>)</h1>
+
+<% if (pet.image) { %>
+  <img src="<%= pet.image %>" alt="Image of <%= pet.name %>" style="max-width:300px;">
+<% } %>
+
+<p><strong>Type:</strong> <%= pet.petType.charAt(0).toUpperCase() + pet.petType.slice(1) %></p>
+<p><strong>Age:</strong> <%= pet.age || 'N/A' %></p>
+<p><strong>Care Instructions:</strong> <%= pet.careInstructions || 'N/A' %></p>
+<p><strong>Feeding Schedule:</strong> <%= pet.feedingSchedule || 'N/A' %></p>
+<p><strong>Medical Needs:</strong> <%= pet.medicalNeeds || 'N/A' %></p>
+
+
+<% if (pet.user && currentUser && pet.user.toString() === currentUser.toString()) { %>
+  <a href="/pets/<%= pet._id %>/edit">Edit</a>
+  <form action="/pets/<%= pet._id %>?_method=DELETE" method="POST" style="display:inline">
+    <button type="submit">Delete</button>
+  </form>
+<% } %>
+
+<a href="/pets">← Back to All Pets</a>
+
+</body>
+</html>
