@@ -29,6 +29,3 @@ This is a simple app to keep track of your pets - whether you have cats, dogs, o
 ## Tech stuff
 
 Built with Node.js, Express, MongoDB, and EJS. Uses Multer for image uploads and bcrypt for keeping passwords safe.
-
-
-That's it! Happy pet tracking!
